@@ -1,0 +1,1097 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: #f5f5f7;
+    color: #1d1d1f;
+    min-height: 100vh;
+    background-image: none;
+}
+
+.punk-calendar-container {
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* 头部样式 */
+.punk-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.punk-header h1 {
+    font-size: 2.5em;
+    font-weight: 600;
+    color: #34c759;
+    margin-bottom: 15px;
+    letter-spacing: -0.02em;
+}
+
+.header-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+.punk-button {
+    background-color: #34c759;
+    color: #ffffff;
+    border: 1px solid #34c759;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-radius: 8px;
+}
+
+.punk-button:hover {
+    background-color: #28a745;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.punk-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(52, 199, 89, 0.3);
+}
+
+#current-month {
+    font-size: 1.5em;
+    color: #1d1d1f;
+    font-weight: 500;
+}
+
+/* 日历网格 */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.calendar-day:hover {
+    background-color: #f2f2f7;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.15);
+    border-color: #34c759;
+}
+
+.calendar-day.today {
+    background-color: rgba(52, 199, 89, 0.1);
+    border: 2px solid #34c759;
+}
+
+.calendar-day.selected {
+    background-color: rgba(52, 199, 89, 0.2);
+    border: 2px solid #34c759;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.day-number {
+    font-size: 1.2em;
+    font-weight: 500;
+    color: #1d1d1f;
+}
+
+.day-indicators {
+    font-size: 0.8em;
+    opacity: 0.8;
+    color: #34c759;
+}
+
+/* 日期详情 */
+.day-details {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    padding: 24px;
+    margin-top: 20px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#selected-date {
+    font-size: 1.5em;
+    color: #1d1d1f;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* 各个部分样式 */
+.time-section,
+.mood-section,
+.food-section,
+.discomfort-section,
+.medicine-section {
+    margin-bottom: 24px;
+    padding: 20px;
+    background-color: #f2f2f7;
+    border-left: 4px solid #34c759;
+    border-radius: 8px;
+}
+
+.time-section h4,
+.mood-section h4,
+.food-section h4,
+.discomfort-section h4,
+.medicine-section h4 {
+    color: #1d1d1f;
+    margin-bottom: 15px;
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.time-inputs,
+.food-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.time-inputs label,
+.food-inputs label {
+    display: flex;
+    flex-direction: column;
+    color: #1d1d1f;
+}
+
+/* 时间字段样式 */
+.time-field {
+    margin-bottom: 15px;
+}
+
+.time-field label {
+    display: block;
+    color: #1d1d1f;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.time-picker {
+    position: relative;
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 0;
+    overflow: hidden;
+}
+
+.time-picker input[type="time"] {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    background: transparent;
+    color: #1d1d1f;
+    font-size: 1.2em;
+    text-align: center;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    cursor: pointer;
+}
+
+.time-inputs input[type="time"],
+.food-inputs input,
+textarea,
+input[type="text"],
+input[type="time"],
+.time-input {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 12px;
+    margin-top: 5px;
+    border-radius: 8px;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    transition: all 0.3s ease;
+}
+
+.mood-section label {
+    display: flex;
+    flex-direction: column;
+    color: #1d1d1f;
+    margin-bottom: 10px;
+}
+
+.time-inputs input[type="time"]:focus,
+.food-inputs input:focus,
+textarea:focus,
+input[type="text"]:focus,
+input[type="time"]:focus,
+.time-input:focus {
+    outline: none;
+    border-color: #34c759;
+    box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.1);
+}
+
+/* 时间按钮 */
+.time-btn {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+    margin-right: 10px;
+}
+
+.time-btn:hover {
+    background-color: #34c759;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+/* 小按钮 */
+.small-button {
+    padding: 8px 16px;
+    font-size: 0.9em;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+/* 下拉菜单 */
+select {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 12px;
+    border-radius: 8px;
+    font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+select:focus {
+    outline: none;
+    border-color: #34c759;
+    box-shadow: 0 0 0 3px rgba(52, 199, 89, 0.1);
+}
+
+select option {
+    background-color: #ffffff;
+    color: #1d1d1f;
+}
+
+/* 心情记录列表 */
+#mood-records-list {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    border: 1px solid #e5e5ea;
+}
+
+.mood-record-item {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.mood-record-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.mood-record-content {
+    flex: 1;
+}
+
+.mood-record-time {
+    font-size: 0.8em;
+    color: #34c759;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.mood-record-moods {
+    font-size: 0.9em;
+    color: #1d1d1f;
+}
+
+.mood-record-note {
+    font-size: 0.8em;
+    color: #86868b;
+    margin-top: 5px;
+}
+
+.delete-record-btn {
+    background-color: #f2f2f7;
+    border: 1px solid #ff3b30;
+    color: #ff3b30;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8em;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.delete-record-btn:hover {
+    background-color: #ff3b30;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+/* 食物类别样式 */
+.food-category {
+    margin-bottom: 15px;
+}
+
+.food-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.food-option-btn {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.food-option-btn:hover {
+    background-color: #34c759;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+/* 不舒服类型标签样式 */
+.discomfort-tags {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.discomfort-tag-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.discomfort-tag-item .discomfort-tag {
+    align-self: flex-start;
+}
+
+.discomfort-tag {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.discomfort-tag:hover {
+    background-color: #34c759;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.discomfort-tag.selected {
+    background-color: #34c759;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+/* 严重程度选项样式 */
+.severity-options {
+    display: flex;
+    gap: 15px;
+    margin: 10px 0;
+}
+
+.severity-btn {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.severity-btn[data-severity="轻微"] {
+    background-color: rgba(52, 199, 89, 0.1);
+    color: #34c759;
+    border-color: #34c759;
+}
+
+.severity-btn[data-severity="轻微"]:hover {
+    background-color: #34c759;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.severity-btn[data-severity="适中"] {
+    background-color: rgba(255, 149, 0, 0.1);
+    color: #ff9500;
+    border-color: #ff9500;
+}
+
+.severity-btn[data-severity="适中"]:hover {
+    background-color: #ff9500;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3);
+}
+
+.severity-btn[data-severity="严重"] {
+    background-color: rgba(255, 59, 48, 0.1);
+    color: #ff3b30;
+    border-color: #ff3b30;
+}
+
+.severity-btn[data-severity="严重"]:hover {
+    background-color: #ff3b30;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+.severity-btn.selected {
+    font-weight: 600;
+    transform: translateY(-2px);
+}
+
+.severity-btn[data-severity="轻微"].selected {
+    background-color: #34c759;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.severity-btn[data-severity="适中"].selected {
+    background-color: #ff9500;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.3);
+}
+
+.severity-btn[data-severity="严重"].selected {
+    background-color: #ff3b30;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(255, 59, 48, 0.3);
+}
+
+/* 不舒服信息摘要样式 */
+.discomfort-summary {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.discomfort-summary h5 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #1d1d1f;
+    font-weight: 600;
+}
+
+#discomfort-info {
+    color: #1d1d1f;
+    line-height: 1.5;
+}
+
+/* 药物标签样式 */
+.medicine-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.medicine-tag {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.medicine-tag:hover {
+    background-color: #34c759;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.medicine-tag.selected {
+    background-color: #34c759;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+/* 药物信息摘要样式 */
+.medicine-summary {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.medicine-summary h5 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #1d1d1f;
+    font-weight: 600;
+}
+
+#medicine-info {
+    color: #1d1d1f;
+    line-height: 1.5;
+}
+
+/* 隐藏时间输入框 */
+.hidden-time-input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* 心情按钮 */
+.mood-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.mood-btn {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    color: #1d1d1f;
+    padding: 8px 16px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+.mood-btn:hover {
+    background-color: #34c759;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+.mood-btn.selected {
+    background-color: #34c759;
+    color: #ffffff;
+    box-shadow: 0 4px 12px rgba(52, 199, 89, 0.3);
+}
+
+/* 不舒服和药物选项 */
+.discomfort-options,
+.medicine-options {
+    margin-bottom: 10px;
+}
+
+.discomfort-options label,
+.medicine-options label {
+    margin-right: 20px;
+    color: #1d1d1f;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+/* 文本区域 */
+textarea {
+    width: 100%;
+    min-height: 80px;
+    resize: vertical;
+}
+
+/* 保存按钮 */
+.save-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    margin-top: 20px;
+    font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .punk-calendar-container {
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 5px;
+    }
+
+    .day-number {
+        font-size: 1em;
+    }
+
+    .mood-options {
+        justify-content: center;
+    }
+}
+
+/* 记录查看界面样式 */
+.records-view {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.records-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.records-header h2 {
+    color: #1d1d1f;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.records-filter {
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.records-filter label {
+    font-weight: 500;
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.records-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.record-item {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+}
+
+.record-item:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.record-date {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #34c759;
+    margin-bottom: 12px;
+}
+
+.record-section {
+    margin-bottom: 12px;
+}
+
+.record-section h4 {
+    font-size: 0.9em;
+    font-weight: 600;
+    color: #1d1d1f;
+    margin-bottom: 6px;
+}
+
+.record-section p {
+    font-size: 0.9em;
+    color: #86868b;
+    margin: 0;
+}
+
+.record-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.record-section li {
+    font-size: 0.9em;
+    color: #86868b;
+    margin-bottom: 4px;
+}
+
+.no-records {
+    text-align: center;
+    padding: 40px 20px;
+    color: #86868b;
+    font-style: italic;
+}
+
+/* 数据分析界面样式 */
+.analyze-view {
+    background-color: #ffffff;
+    border: 1px solid #e5e5ea;
+    border-radius: 12px;
+    padding: 24px;
+    margin-top: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.analyze-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #e5e5ea;
+}
+
+.analyze-header h2 {
+    color: #1d1d1f;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.analyze-controls {
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.analyze-controls label {
+    font-weight: 500;
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.api-config {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 300px;
+}
+
+.api-config input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    font-size: 14px;
+    background-color: #f2f2f7;
+    transition: all 0.3s ease;
+}
+
+.api-config input:focus {
+    outline: none;
+    border-color: #34c759;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 2px rgba(52, 199, 89, 0.1);
+}
+
+.analyze-results {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.analyze-card {
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.3s ease;
+}
+
+.analyze-card:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transform: translateY(-2px);
+}
+
+.analyze-card h3 {
+    color: #1d1d1f;
+    font-size: 1.2em;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: #34c759;
+}
+
+.analyze-card p {
+    color: #86868b;
+    margin-bottom: 10px;
+    line-height: 1.5;
+}
+
+.analyze-card ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.analyze-card li {
+    color: #86868b;
+    margin-bottom: 8px;
+    padding-left: 15px;
+    position: relative;
+}
+
+.analyze-card li::before {
+    content: '•';
+    color: #34c759;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.analyze-insight {
+    background-color: rgba(52, 199, 89, 0.1);
+    border-left: 4px solid #34c759;
+    padding: 15px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 15px;
+}
+
+.analyze-insight h4 {
+    color: #34c759;
+    font-size: 1em;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.analyze-insight p {
+    color: #1d1d1f;
+    margin: 0;
+}
+
+.no-data {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #86868b;
+    font-style: italic;
+    background-color: #f2f2f7;
+    border: 1px solid #e5e5ea;
+    border-radius: 8px;
+}
+
+/* 滚动条样式 */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f2f2f7;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c7c7cc;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .punk-calendar-container {
+        max-width: 100%;
+        margin: 10px;
+        padding: 15px;
+    }
+
+    .punk-header h1 {
+        font-size: 1.8em;
+    }
+
+    .header-controls {
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .punk-button {
+        padding: 8px 16px;
+        font-size: 14px;
+    }
+
+    #current-month {
+        font-size: 1.2em;
+    }
+
+    .calendar-grid {
+        gap: 5px;
+    }
+
+    .calendar-day {
+        padding: 8px;
+    }
+
+    .day-number {
+        font-size: 1em;
+    }
+
+    .day-indicators {
+        font-size: 0.7em;
+    }
+
+    .day-details {
+        padding: 16px;
+    }
+
+    #selected-date {
+        font-size: 1.2em;
+    }
+
+    .section-header {
+        font-size: 1.1em;
+    }
+
+    .time-picker-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .time-picker {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    .food-tags {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .discomfort-tags,
+    .medicine-tags {
+        flex-wrap: wrap;
+    }
+
+    .tag {
+        font-size: 14px;
+        padding: 6px 12px;
+    }
+
+    .analyze-controls {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .api-config {
+        width: 100%;
+    }
+
+    .analyze-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .punk-header h1 {
+        font-size: 1.5em;
+    }
+
+    .header-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .punk-button {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .calendar-grid {
+        font-size: 14px;
+    }
+
+    .day-details {
+        padding: 12px;
+    }
+
+    .food-tags {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .mood-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mood-btn {
+        font-size: 12px;
+        padding: 6px 10px;
+    }
+
+    .severity-buttons {
+        flex-direction: column;
+    }
+
+    .severity-btn {
+        margin-bottom: 5px;
+    }
+}

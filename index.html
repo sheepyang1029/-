@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>朋克风生活日历</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+  <div class="punk-calendar-container">
+    <header class="punk-header">
+      <h1>📅 生活日记日历</h1>
+      <div class="header-controls">
+        <button id="prev-month" class="punk-button">‹</button>
+        <h2 id="current-month"></h2>
+        <button id="next-month" class="punk-button">›</button>
+        <button id="view-records" class="punk-button">查看记录</button>
+        <button id="analyze-data" class="punk-button">分析数据</button>
+      </div>
+    </header>
+
+    <!-- 记录查看界面 -->
+    <div id="records-view" class="records-view" style="display: none;">
+      <div class="records-header">
+        <h2>查看历史记录</h2>
+        <button id="close-records" class="punk-button small-button">关闭</button>
+      </div>
+      <div class="records-filter">
+        <label for="records-month">选择月份:</label>
+        <select id="records-month">
+          <!-- 月份选项将通过JavaScript动态生成 -->
+        </select>
+      </div>
+      <div id="records-list" class="records-list">
+        <!-- 记录列表将通过JavaScript动态生成 -->
+      </div>
+    </div>
+
+    <!-- 数据分析界面 -->
+    <div id="analyze-view" class="analyze-view" style="display: none;">
+      <div class="analyze-header">
+        <h2>数据分析</h2>
+        <button id="close-analyze" class="punk-button small-button">关闭</button>
+      </div>
+      <div class="analyze-controls">
+            <div class="api-config" style="display: none;">
+                <label for="deepseek-api">DeepSeek API 端点:</label>
+                <input type="text" id="deepseek-api" value="https://api.deepseek.com/v1/chat/completions" placeholder="https://api.deepseek.com/v1/chat/completions">
+            </div>
+            <div class="api-config" style="display: none;">
+                <label for="deepseek-api-key">DeepSeek API Key:</label>
+                <input type="password" id="deepseek-api-key" value="sk-76920396f069436faf237c92d30df752" placeholder="请输入API Key">
+            </div>
+            <label for="analyze-period">分析周期:</label>
+            <select id="analyze-period">
+                <option value="30">最近30天</option>
+                <option value="90">最近90天</option>
+                <option value="180">最近半年</option>
+                <option value="365">最近一年</option>
+            </select>
+            <button id="run-analysis" class="punk-button small-button">运行分析</button>
+        </div>
+      <div id="analyze-results" class="analyze-results">
+        <!-- 分析结果将通过JavaScript动态生成 -->
+      </div>
+    </div>
+
+    <div class="calendar-grid" id="calendar-grid">
+      <!-- 日历网格将通过JavaScript生成 -->
+    </div>
+
+    <div class="day-details" id="day-details">
+      <h3 id="selected-date"></h3>
+      <div class="time-section">
+        <h4>作息时间</h4>
+        <div class="time-inputs">
+          <div class="time-field">
+            <label>起床时间</label>
+            <div class="time-picker">
+              <input type="time" id="wake-up-time" class="time-input">
+            </div>
+          </div>
+          <div class="time-field">
+            <label>睡觉时间</label>
+            <div class="time-picker">
+              <input type="time" id="sleep-time" class="time-input">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mood-section">
+        <h4>心情 (可多选，一天可记录多次)</h4>
+        <div class="mood-options">
+          <button class="mood-btn" data-mood="开心">😄 开心</button>
+          <button class="mood-btn" data-mood="平静">😐 平静</button>
+          <button class="mood-btn" data-mood="难过">😢 难过</button>
+          <button class="mood-btn" data-mood="愤怒">😠 愤怒</button>
+          <button class="mood-btn" data-mood="焦虑">😰 焦虑</button>
+          <button class="mood-btn" data-mood="兴奋">🤗 兴奋</button>
+          <button class="mood-btn" data-mood="疲惫">😴 疲惫</button>
+          <button class="mood-btn" data-mood="紧张">😬 紧张</button>
+          <button class="mood-btn" data-mood="放松">😌 放松</button>
+          <button class="mood-btn" data-mood="感激">🙏 感激</button>
+          <button class="mood-btn" data-mood="失望">😞 失望</button>
+          <button class="mood-btn" data-mood="期待">🤩 期待</button>
+        </div>
+        <div class="time-field">
+          <label>记录时间</label>
+          <div class="time-picker">
+            <input type="time" id="mood-time" class="time-input">
+          </div>
+        </div>
+        <textarea id="mood-note" placeholder="记录详细心情..."></textarea>
+        <button id="add-mood-record" class="punk-button small-button">添加心情记录</button>
+        <div id="mood-records-list"></div>
+      </div>
+
+      <div class="food-section">
+        <h4>吃喝</h4>
+        <div class="food-inputs">
+          <div class="food-category">
+            <label>早餐: <input type="text" id="breakfast" placeholder="早餐内容"></label>
+            <div class="food-options">
+              <button class="food-option-btn" data-category="breakfast" data-food="海鲜">🦐 海鲜</button>
+              <button class="food-option-btn" data-category="breakfast" data-food="肉">🥩 肉</button>
+              <button class="food-option-btn" data-category="breakfast" data-food="蔬菜">🥬 蔬菜</button>
+              <button class="food-option-btn" data-category="breakfast" data-food="饮料">🥤 饮料</button>
+              <button class="food-option-btn" data-category="breakfast" data-food="奶">🥛 奶</button>
+              <button class="food-option-btn" data-category="breakfast" data-food="蛋">🥚 蛋</button>
+            </div>
+          </div>
+          <div class="food-category">
+            <label>午餐: <input type="text" id="lunch" placeholder="午餐内容"></label>
+            <div class="food-options">
+              <button class="food-option-btn" data-category="lunch" data-food="海鲜">🦐 海鲜</button>
+              <button class="food-option-btn" data-category="lunch" data-food="肉">🥩 肉</button>
+              <button class="food-option-btn" data-category="lunch" data-food="蔬菜">🥬 蔬菜</button>
+              <button class="food-option-btn" data-category="lunch" data-food="饮料">🥤 饮料</button>
+              <button class="food-option-btn" data-category="lunch" data-food="奶">🥛 奶</button>
+              <button class="food-option-btn" data-category="lunch" data-food="蛋">🥚 蛋</button>
+            </div>
+          </div>
+          <div class="food-category">
+            <label>晚餐: <input type="text" id="dinner" placeholder="晚餐内容"></label>
+            <div class="food-options">
+              <button class="food-option-btn" data-category="dinner" data-food="海鲜">🦐 海鲜</button>
+              <button class="food-option-btn" data-category="dinner" data-food="肉">🥩 肉</button>
+              <button class="food-option-btn" data-category="dinner" data-food="蔬菜">🥬 蔬菜</button>
+              <button class="food-option-btn" data-category="dinner" data-food="饮料">🥤 饮料</button>
+              <button class="food-option-btn" data-category="dinner" data-food="奶">🥛 奶</button>
+              <button class="food-option-btn" data-category="dinner" data-food="蛋">🥚 蛋</button>
+            </div>
+          </div>
+          <div class="food-category">
+            <label>其他: <input type="text" id="other-food" placeholder="其他吃喝"></label>
+            <div class="food-options">
+              <button class="food-option-btn" data-category="other-food" data-food="海鲜">🦐 海鲜</button>
+              <button class="food-option-btn" data-category="other-food" data-food="肉">🥩 肉</button>
+              <button class="food-option-btn" data-category="other-food" data-food="蔬菜">🥬 蔬菜</button>
+              <button class="food-option-btn" data-category="other-food" data-food="饮料">🥤 饮料</button>
+              <button class="food-option-btn" data-category="other-food" data-food="奶">🥛 奶</button>
+              <button class="food-option-btn" data-category="other-food" data-food="蛋">🥚 蛋</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="discomfort-section">
+        <h4>是否不舒服</h4>
+        <div class="discomfort-options">
+          <label><input type="radio" name="discomfort" value="yes"> 是</label>
+          <label><input type="radio" name="discomfort" value="no"> 否</label>
+        </div>
+        <div id="discomfort-type-section" style="display: none;">
+          <h5>不舒服类型</h5>
+          <div class="discomfort-tags">
+            <div class="discomfort-tag-item">
+              <button class="discomfort-tag" data-type="头起皮">头起皮</button>
+              <div class="severity-section" data-type="头起皮" style="display: none;">
+                <h6>严重程度</h6>
+                <div class="severity-options">
+                  <button class="severity-btn" data-type="头起皮" data-severity="轻微">轻微</button>
+                  <button class="severity-btn" data-type="头起皮" data-severity="适中">适中</button>
+                  <button class="severity-btn" data-type="头起皮" data-severity="严重">严重</button>
+                </div>
+              </div>
+            </div>
+            <div class="discomfort-tag-item">
+              <button class="discomfort-tag" data-type="脸湿疹">脸湿疹</button>
+              <div class="severity-section" data-type="脸湿疹" style="display: none;">
+                <h6>严重程度</h6>
+                <div class="severity-options">
+                  <button class="severity-btn" data-type="脸湿疹" data-severity="轻微">轻微</button>
+                  <button class="severity-btn" data-type="脸湿疹" data-severity="适中">适中</button>
+                  <button class="severity-btn" data-type="脸湿疹" data-severity="严重">严重</button>
+                </div>
+              </div>
+            </div>
+            <div class="discomfort-tag-item">
+              <button class="discomfort-tag" data-type="浑身湿疹">浑身湿疹</button>
+              <div class="severity-section" data-type="浑身湿疹" style="display: none;">
+                <h6>严重程度</h6>
+                <div class="severity-options">
+                  <button class="severity-btn" data-type="浑身湿疹" data-severity="轻微">轻微</button>
+                  <button class="severity-btn" data-type="浑身湿疹" data-severity="适中">适中</button>
+                  <button class="severity-btn" data-type="浑身湿疹" data-severity="严重">严重</button>
+                </div>
+              </div>
+            </div>
+            <div class="discomfort-tag-item">
+              <button class="discomfort-tag" data-type="其他">其他</button>
+              <div class="severity-section" data-type="其他" style="display: none;">
+                <h6>严重程度</h6>
+                <div class="severity-options">
+                  <button class="severity-btn" data-type="其他" data-severity="轻微">轻微</button>
+                  <button class="severity-btn" data-type="其他" data-severity="适中">适中</button>
+                  <button class="severity-btn" data-type="其他" data-severity="严重">严重</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <input type="text" id="discomfort-other" placeholder="请输入具体原因" style="display: none;">
+          <div id="discomfort-summary" class="discomfort-summary">
+            <h5>选择信息</h5>
+            <div id="discomfort-info">暂无选择</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="medicine-section">
+        <h4>药</h4>
+        <div class="medicine-options">
+          <label><input type="radio" name="medicine" value="yes"> 是</label>
+          <label><input type="radio" name="medicine" value="no"> 否</label>
+        </div>
+        <div id="medicine-type-section" style="display: none;">
+          <h5>药物类型</h5>
+          <div class="medicine-tags">
+            <button class="medicine-tag" data-type="他克莫司">他克莫司</button>
+            <button class="medicine-tag" data-type="艾洛松">艾洛松</button>
+            <button class="medicine-tag" data-type="其他">其他</button>
+          </div>
+          <input type="text" id="medicine-other" placeholder="请输入药物名称" style="display: none;">
+          <div id="medicine-summary" class="medicine-summary">
+            <h5>选择信息</h5>
+            <div id="medicine-info">暂无选择</div>
+          </div>
+        </div>
+      </div>
+
+      <button id="save-day" class="punk-button save-button">保存记录</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
